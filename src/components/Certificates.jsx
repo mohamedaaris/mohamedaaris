@@ -14,7 +14,9 @@ const colorFor = (issuer) => Object.entries(issuerColor).find(([k]) => issuer.st
 const initialFor = (issuer) => issuer.replace('· Internship', '').trim()[0] || 'C'
 
 const certificates = [
-  { title: 'Customer Relationship Management — ERPNext', issuer: 'Tekbee Technologies · Internship', date: '2026', url: 'https://drive.google.com/file/d/1XA2gb8O88K4r7mNBZSg6Yt1FiS2ROWEc/view?usp=sharing', featured: true },
+  { title: 'Oracle Cloud Infrastructure Certified Architect Associate', issuer: 'Oracle', date: '2026', url: 'https://drive.google.com/file/d/1VfCeYHFwda6OHvpeRlOlz8GbVUMB0Gxz/view?usp=sharing'},
+  { title: 'Oracle Cloud Infrastructure Certified Foundations Associate', issuer: 'Oracle', date: '2026', url: 'https://drive.google.com/file/d/1dcuLHl6y6h5HT2Scsln-mRQWtDCPbopv/view?usp=sharing'},
+  { title: 'Customer Relationship Management — ERPNext', issuer: 'Tekbee Technologies · Internship', date: '2026', url: 'https://drive.google.com/file/d/1XA2gb8O88K4r7mNBZSg6Yt1FiS2ROWEc/view?usp=sharing'},
   { title: 'CSS Skills Certification', issuer: 'HackerRank', date: '2025', url: 'https://www.hackerrank.com/certificates/iframe/cd561b525a94' },
   { title: 'ADMA Conference Participation', issuer: 'ADMA', date: '2025', url: 'https://drive.google.com/file/d/1Y4QRqGpvQhGpAp7u5tsr1kZBNEuqluDh/view?usp=sharing' },
   { title: 'Python Foundations', issuer: 'Infosys Springboard', date: '2025', url: 'https://drive.google.com/file/d/1QYLzyIflMP2Bt1QRk9H2bH5IwjsWfJIB/view?usp=sharing' },
