@@ -1,8 +1,10 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from './Navbar'
+import HCaptcha from '@hcaptcha/react-hcaptcha'
 
 const WEB3FORMS_KEY = 'ae1493e1-92ed-4079-9832-12e41c47791a'
+const HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2' // Web3Forms hCaptcha site key (free plan)
 const EMAIL = 'mohamedaaris019@gmail.com'
 
 export default function ContactPortal() {
@@ -10,6 +12,7 @@ export default function ContactPortal() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const [form, setForm] = useState({ name: '', email: '', reason: 'Just saying hi', message: '' })
   const [sending, setSending] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState(null)
   const [status, setStatus] = useState(null)
   const [li, setLi] = useState(8) // K (last letter)
   const [paused, setPaused] = useState(false)
@@ -34,6 +37,7 @@ export default function ContactPortal() {
   }
 
   const set = (k) => (e) => setForm(prev => ({ ...prev, [k]: e.target.value }))
+  const onHCaptchaVerify = (token) => setCaptchaToken(token)
 
   const submit = async (e) => {
     e.preventDefault()
@@ -48,12 +52,14 @@ export default function ContactPortal() {
           name: form.name, email: form.email, message: `[${form.reason}] ${form.message}`,
           subject: `Portfolio inquiry from ${form.name}`,
           from_name: 'Portfolio contact form',
+          'h-captcha-response': captchaToken,
         }),
       })
       const out = await res.json()
       if (out.success) {
         setStatus('ok')
         setForm({ name: '', email: '', reason: 'Just saying hi', message: '' })
+        setCaptchaToken(null)
       } else setStatus('err')
     } catch {
       setStatus('err')
@@ -128,7 +134,8 @@ export default function ContactPortal() {
           </select>
           <label htmlFor="c-msg">Message</label>
           <textarea id="c-msg" value={form.message} onChange={set('message')} placeholder="Tell me about the role or idea…" required />
-          <button className="btn btn-solid" type="submit" disabled={sending} style={{ marginTop: '1.2rem', width: '100%', justifyContent: 'center' }}>
+          <HCaptcha sitekey={HCAPTCHA_SITE_KEY} onVerify={onHCaptchaVerify} reCaptchaCompat={false} />
+          <button className="btn btn-solid" type="submit" disabled={sending || !captchaToken} style={{ marginTop: '1.2rem', width: '100%', justifyContent: 'center' }}>
             {sending ? 'Sending…' : status === 'ok' ? '✓ Sent' : 'Send'}
           </button>
           {status === 'ok' && <p className="form-status ok">Thanks — your message is on its way.</p>}
